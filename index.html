@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Maple Note Music</title>
+<title>Syrinx Music School</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -420,7 +420,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#modal').hid
 const NAV=[['home','Home','home'],['schedule','Schedule','cal'],['messages','Messages','chat'],['makeups','Makeups','loop'],['practice','Practice','note'],['billing','Billing','card'],['events','Events','star']];
 function render(){const u=me();const unread=notes.filter(n=>n.to===S.me&&!n.read).length;
 const grp=(label,list)=>`<optgroup label="${label}">${list.map(x=>`<option value="${x.id}" ${x.id===S.me?'selected':''}>${esc(x.name)} · ${esc(x.title)}</option>`).join('')}</optgroup>`;
-$('#top').innerHTML=`<div class="brand">${LOGO}<span><b>Maple Note</b><small>Music School</small></span></div><label class="who"><span>Viewing as</span><select id="who">${grp('Admin',users.filter(x=>x.role==='admin'))}${grp('Teachers',users.filter(x=>x.role==='teacher'))}${grp('Parents & students',users.filter(x=>x.role==='family'&&!x.hide))}</select></label><button class="bellb" data-act="bell" aria-label="Notifications, ${unread} unread">${ic('bell')}${unread?`<span class="badge">${unread}</span>`:''}</button>`;
+$('#top').innerHTML=`<div class="brand">${LOGO}<span><b>Syrinx</b><small>Music School</small></span></div><label class="who"><span>Viewing as</span><select id="who">${grp('Admin',users.filter(x=>x.role==='admin'))}${grp('Teachers',users.filter(x=>x.role==='teacher'))}${grp('Parents & students',users.filter(x=>x.role==='family'&&!x.hide))}</select></label><button class="bellb" data-act="bell" aria-label="Notifications, ${unread} unread">${ic('bell')}${unread?`<span class="badge">${unread}</span>`:''}</button>`;
 const ids=myStudents().map(s=>s.id);const mkN=u.role==='family'?credits.filter(c=>c.status==='owed'&&ids.includes(c.sid)).length:credits.filter(c=>c.status==='owed'&&(u.role==='admin'||c.tid===u.id)).length+requests.filter(r=>r.status==='pending'&&(u.role==='admin'||r.tid===u.id)).length;
 $('#nav').innerHTML=NAV.filter(n=>!(n[0]==='billing'&&u.role==='teacher')).map(n=>`<button class="${S.view===n[0]?'on':''}" data-act="nav" data-v="${n[0]}" ${S.view===n[0]?'aria-current="page"':''}>${ic(n[2])}<span>${n[1]}</span>${n[0]==='makeups'&&mkN?`<span class="nb">${mkN}</span>`:''}</button>`).join('')+'<p class="demo">Demo data only. Nothing is saved; refresh to start over.</p>';
 if(S.view==='billing'&&u.role==='teacher')S.view='home';
